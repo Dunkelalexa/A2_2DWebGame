@@ -1,16 +1,16 @@
-\# BoinkiBirds
+BoinkiBirds
 
 
 
-\*\*Repo Link:\*\* https://github.com/Dunkelalexa/A2\_2DWebGame.git
+Repo Link: https://github.com/Dunkelalexa/A2\_2DWebGame.git
 
-\*\*Date:\*\* December 17, 2026
+Date: December 17, 2026
 
-\*\*Developer:\*\* Alexandra Pineda
+Developer: Alexandra Pineda
 
 
 
-\## How to use
+How to use
 
 
 
@@ -26,7 +26,7 @@ If you want to open the level editor open: http://localhost:3000/editor in your 
 
 
 
-\## How to play
+How to play
 
 
 
@@ -42,7 +42,7 @@ You lose if you use all you 3 lives without destroying the enemies.
 
 
 
-\## Known Issues
+Known Issues
 
 
 
