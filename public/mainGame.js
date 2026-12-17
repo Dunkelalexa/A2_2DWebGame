@@ -72,7 +72,7 @@ function initLevel(levelIndex) {
     for (let i = 0; i < level.elements.length; i++) {
         const element = level.elements[i];
 
-        // Convert from editor pixels (top-left, y down) to Planck meters (center, y up)
+        // Convert from editor pixels to Planck meters
         const width = element.width / scale;
         const height = element.height / scale;
         const x = (element.x + element.width / 2) / scale;
@@ -322,7 +322,7 @@ function draw() {
     ctx.font = "20px 'Share Tech Mono'";
     ctx.fillText("Level " + (currentLevel +1) + " / " + levels.length, 20,30);
     ctx.fillText("Score: " + score, 380, 30);
-    ctx.fillText("Birds: " + birdsRemaining, 760, 30);
+    ctx.fillText("Lives: " + birdsRemaining, 760, 30);
 }
 
 function loop() {
@@ -339,4 +339,4 @@ function loop() {
 
     startGame();
 
-//TODO: Beautify the game an the website (maybe images, maybe looking better pigs)
+
