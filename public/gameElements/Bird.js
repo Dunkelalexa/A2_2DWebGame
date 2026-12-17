@@ -7,13 +7,20 @@ class Bird {
             friction: 0.5,
             restitution: 0.5
         });
+
+        this.image = new Image();
+        this.image.src = "images/hud_player_pink.png";
     }
 
     draw(ctx, scale, canvasHeight) {
-        let birdPos = this.body.getPosition();
-        ctx.beginPath();
-        ctx.arc(birdPos.x * scale, canvasHeight - birdPos.y * scale, this.radius * scale, 0, 2 * Math.PI);
-        ctx.fillStyle = "#f44336";
-        ctx.fill();
+        let position = this.body.getPosition();
+        let angle = this.body.getAngle();
+        let size = this.radius * 2 * scale;
+
+        ctx.save();
+        ctx.translate(position.x * scale, canvasHeight - position.y * scale);
+        ctx.rotate(-angle);
+        ctx.drawImage(this.image, -size / 2, -size / 2, size, size);
+        ctx.restore();
     }
 }

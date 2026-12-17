@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Level Editor</title>
+        <link rel="stylesheet" href="styles.css" />
+        <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <header>
+            <h1>Level Editor</h1>
+        </header>
+        <main>
+            <div id="toolbox">
+                <button class="add-element" data-type="block">Add Block</button>
+                <button class="add-element" data-type="column">Add Column</button>
+                <button class="add-element" data-type="platform">Add Platform</button>
+                <button class="add-element" data-type="catapult">Add Catapult</button>
+                <button class="add-element" data-type="explosive">Add TNT</button>
+                <button class="add-element" data-type="enemy">Add Enemy</button>
+            </div>
+
+            <div id="editor"></div>
+
+            <div id="controls">
+                <button id="save-level">Save Level</button>
+                <input type="text" id="level-id" placeholder="Enter Level ID" />
+                <button id="load-level">Load Level</button>
+                <button id="clear-level">Clear</button>
+            </div>
+
+        </main>
+        <footer>
+            <p>&copy;2026 BoinkiApps</p>
+
+        </footer>      
+
+        <script src="editor.js"></script>
+    </body>
+
+</html>

@@ -10,13 +10,19 @@ class Pig {
 
         });
         this.body.isPig = true;
+        this.image = new Image();
+        this.image.src = "images/barnacle_attack_b.png";
     }
 
     draw(ctx, scale, canvasHeight) {
-        let pigPos = this.body.getPosition();
-        ctx.beginPath();
-        ctx.arc(pigPos.x * scale, canvasHeight - pigPos.y * scale, this.radius * scale, 0, 2 * Math.PI);
-        ctx.fillStyle = "#8bc34a";
-        ctx.fill();
+        let position = this.body.getPosition();
+        let angle = this.body.getAngle();
+        let size = this.radius * 2 * scale;
+
+        ctx.save();
+        ctx.translate(position.x * scale, canvasHeight - position.y * scale);
+        ctx.rotate(-angle);
+        ctx.drawImage(this.image, -size / 2, -size / 2, size, size);
+        ctx.restore();
     }
 }

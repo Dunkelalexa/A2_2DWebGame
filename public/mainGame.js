@@ -13,7 +13,6 @@ let positionIterations = 3;
 
 let scale = 30;
 
-const levelIds = ["lvl1", "lvl2", "lvl3"];
 let levels = [];
 let currentLevel = 0;
 let score = 0;
@@ -30,6 +29,8 @@ let birdLaunched = false;
 //this function read the jsons saved 
 async function loadLevels() {
     levels = [];
+    const listRes = await fetch('/levels');
+    const levelIds = await listRes.json();
 
     for (let i = 0; i < levelIds.length; i++) {
         const res = await fetch('/level/' + levelIds[i]);
@@ -148,6 +149,15 @@ canvas.addEventListener('mouseup', function (e) {
         birdLaunched = true;
         birdsRemaining--;
     }
+
+    let resetButton = document.getElementById("reset-level");
+
+    resetButton.addEventListener("click", function () {
+        if (isLevelOver) return;
+
+        score = scoreAtLevelStart;
+        initLevel(currentLevel);
+    });
 });
 
 
@@ -267,8 +277,7 @@ world.on('post-solve', function (contact, impulse) {
         let normalImpulse = impulse.normalImpulses[0];
 
         if (normalImpulse > 4.0) {
-            console.log("Dynamite explode!" );
-            dynamiteBody.shouldExplode = true;
+             dynamiteBody.shouldExplode = true;
         }
     }
 });

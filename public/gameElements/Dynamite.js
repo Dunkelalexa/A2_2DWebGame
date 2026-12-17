@@ -11,6 +11,8 @@ class Dynamite {
 			restitution: 0.1
 		});
 		this.body.isDynamite = true;
+		this.image = new Image();
+		this.image.src = "images/bomb.png";
 	}
 
 	draw(ctx, scale, canvasHeight) {
@@ -21,7 +23,7 @@ class Dynamite {
 		ctx.translate(position.x * scale, canvasHeight -position.y * scale);
 		ctx.rotate(-angle);
 		ctx.fillStyle = this.color;
-		ctx.fillRect(-this.width / 2 * scale, -this.height / 2 * scale, this.width * scale, this.height * scale);
+		ctx.drawImage(this.image, -this.width / 2 * scale, -this.height / 2 * scale, this.width * scale, this.height * scale);
 		ctx.restore();
 
 	}

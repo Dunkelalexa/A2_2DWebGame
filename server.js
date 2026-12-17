@@ -14,14 +14,33 @@ app.use(cors());
 
 const levelsDir = path.join(__dirname, "levels");
 
+app.get("/levels", (req, res) => {
+    fs.readdir(levelsDir, (err, files) => {
+        if (err) {
+            console.log("Error reading levels folder", err);
+            return res.status(500).json({ error: "server error" });
+        }
+
+        const levelIds = [];
+        for (let i = 0; i < files.length; i++) {
+            if (files[i].endsWith(".json")) {
+                levelIds.push(files[i].replace(".json", ""));
+            }
+        }
+        levelIds.sort();
+
+        res.json(levelIds);
+    });
+});
+
 app.get("/level/:id", (req, res) => {
     const levelId = req.params.id;
-    const filePath = path.join(levelsDir, `${levelId}.json`);
+    const filePath = path.join(levelsDir, `${levelId}.json`)
 
     fs.readFile(filePath, "utf-8", (err, data) => {
         if (err) {
             console.log("error reading level data", err);
-            return res.status(404).json({ error: "Level not found" });
+            return res.status(404).json({ error: "level not found" });
         }
         res.send(data);
     });

@@ -1,0 +1,134 @@
+body {
+    margin: 0;
+    font-family: "Share Tech Mono", monospace;
+    background-color: #12121c;
+    color: #c9c9c9;
+}
+
+header, footer {
+    background-color: #1b1b2b;
+    color: #e8c45a;
+    text-align: center;
+    padding: 10px;
+    border-top: 3px solid #7b5cb8;
+    border-bottom: 3px solid #7b5cb8;
+    border-left: none;
+    border-right: none;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 30px;
+}
+
+#toolbox, #controls {
+    margin: 15px auto;
+}
+
+.help {
+    color: #c9c9c9;
+}
+
+button {
+    padding: 8px 14px;
+    border: 2px solid #e8c45a;
+    border-radius: 0;
+    background-color: #12121c;
+    color: #e8c45a;
+    font-family: "Share Tech Mono", monospace;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+    button:hover {
+        background-color: #e8c45a;
+        color: #12121c;
+    }
+
+#controls button {
+    border-color: #6cc3e0;
+    color: #6cc3e0;
+}
+
+    #controls button:hover {
+        background-color: #6cc3e0;
+        color: #12121c;
+    }
+
+#level-id {
+    padding: 8px;
+    border: 2px solid #c9c9c9;
+    border-radius: 0;
+    background-color: #12121c;
+    color: #c9c9c9;
+}
+
+#editor {
+    width: 900px;
+    height: 675px;
+    border: 4px solid #7b5cb8;
+    position: relative;
+    background-color: #12121c;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.element {
+    position: absolute;
+    cursor: move;
+}
+
+    .element:hover {
+        opacity: 0.8;
+    }
+
+    .element[data-type="block"] {
+        width: 50px;
+        height: 50px;
+        background-color: #1c2a35;
+        border: 2px solid #6cc3e0;
+    }
+
+    .element[data-type="column"] {
+        width: 25px;
+        height: 100px;
+        background-color: #261c38;
+        border: 2px solid #a07ee0;
+    }
+
+    .element[data-type="platform"] {
+        width: 160px;
+        height: 20px;
+        background-color: #2a2a36;
+        border: 2px solid #c9c9c9;
+    }
+
+    .element[data-type="catapult"] {
+        width: 60px;
+        height: 60px;
+        background-color: #33301c;
+        border: 2px solid #e8c45a;
+        border-radius: 10px 10px 0 0;
+    }
+
+    .element[data-type="explosive"] {
+        width: 45px;
+        height: 45px;
+        background-color: #3a2416;
+        border: 3px dashed #e0843d;
+    }
+
+    .element[data-type="enemy"] {
+        width: 40px;
+        height: 40px;
+        background-color: #1c3024;
+        border: 3px solid #8fe0a0;
+        border-radius: 50%;
+    }
+
+h1 {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+}
